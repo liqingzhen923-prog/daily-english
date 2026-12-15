@@ -373,7 +373,7 @@ if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
 setTimeout(pick,800);setTimeout(pick,2500);
 document.getElementById('vsel').onchange=e=>{try{localStorage.setItem('voice1',e.target.value)}catch(_){}pick();speak('Hi! Can I get a latte, please?')};document.getElementById('vtest').onclick=()=>speak('Hi! Can I get a latte, please?');
 function speak(t,rate){rate=rate||.92;return new Promise(res=>{
-  if('speechSynthesis' in window&&(voice||!tts)){speechSynthesis.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=rate;u.pitch=1;u.volume=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)},120);return}
+  if('speechSynthesis' in window&&(voice||!tts)){const go=()=>{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=rate;u.pitch=1;u.volume=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,120)}else go();return}
   if(tts){tts.speak(t,{language:'en',rate:Math.max(.7,rate)}).then(res,res);return}res()})}
 let playing=0;
 async function playAll(){const my=++playing;const bs=[...document.querySelectorAll('.bub')];for(const b of bs){if(my!==playing)break;b.classList.add('playing');await speak(b.dataset.say);b.classList.remove('playing');await new Promise(r=>setTimeout(r,250))}}
