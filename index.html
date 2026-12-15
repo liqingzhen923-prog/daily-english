@@ -327,7 +327,8 @@ mark{background:none;color:var(--pink);font-weight:700}
 <div class="pr"><span class="cat d">연음 포인트</span><div class="lk en" style="margin-top:8px">Let&#x27;s touch base next week.</div><div class="ks">렛츠 터치 베이스 넥스 윅</div><div class="r">next week은 t가 빠져 &#x27;넥스윅&#x27;. base는 &#x27;베이스&#x27;로 길게.</div></div>
 <h2>이런 장면에서 써요</h2><div class="chat"><div class="msg"><span class="who">Client</span><div class="bub"><div class="e en">I think we covered everything today.</div><div class="k">오늘 다 얘기한 것 같네요.</div></div></div><div class="msg me"><span class="who">나</span><div class="bub"><div class="e en">Great. I&#x27;ll send you a summary by the end of the day.</div><div class="k">좋아요. 오늘 중으로 요약본 보내드릴게요.</div></div></div><div class="msg"><span class="who">Client</span><div class="bub"><div class="e en">Perfect. What are the next steps?</div><div class="k">좋아요. 다음 단계는요?</div></div></div><div class="msg me"><span class="who">나</span><div class="bub"><div class="e en">Let&#x27;s <mark>touch base</mark> next week once you&#x27;ve talked to your team.</div><div class="k">팀과 얘기 나누신 뒤에 다음 주에 다시 연락해요.</div></div></div></div><h2>한 줄 팁</h2><div class="tip">&quot;touch base&quot;는 &quot;가볍게 연락해서 확인하다&quot;라는 비즈니스 필수 표현이에요. 메일 첫 줄에도 &quot;Just touching base&quot;로 자주 써요. (PDF 30번)</div><h2>이렇게도 말해요</h2><div class="alt"><div class="ac" style="padding:10px 14px"><div class="e en" style="font-weight:700">Just touching base to see if you need anything.</div><div class="k" style="font-size:14px;color:var(--mute)">필요한 거 있으신지 연락드려 봤어요.</div><div class="ap" style="padding:6px 0 0"><div class="lk en">Just touching base to see<i>‿</i>if you need<i>‿</i>anything.</div><div class="ks">저슷 터칭 베이스터 씨이퓨 니데니띵</div><div class="pt" style="padding:0">see if you → 씨이퓨, need anything → 니데니띵</div></div></div><div class="ac" style="padding:10px 14px"><div class="e en" style="font-weight:700">Can we touch base later?</div><div class="k" style="font-size:14px;color:var(--mute)">나중에 다시 얘기할 수 있을까요?</div><div class="ap" style="padding:6px 0 0"><div class="lk en">Can we touch base later?</div><div class="ks">캔위 터치 베이스 레이러</div><div class="pt" style="padding:0">later → 레이러(t가 ㄹ)</div></div></div></div></details>
 </div>
-  <p class="note">매일 한 장면, 한 마디씩 열려요. 일상 영어와 회사 영어가 번갈아 나오고, 쉬운 표현부터 시작해요. 어제·3일 전·일주일 전 표현은 자동으로 다시 나와서 입에 붙을 때까지 반복돼요. 업무 표현 일부는 「직장인을 위한 핵심표현 50」 PDF에서 가져왔어요.</p>
+  <p class="note" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">목소리: <select id="vsel" style="font-size:16px;min-height:40px;border-radius:10px;max-width:100%"><option value="">자동 선택</option></select> <button id="vtest" class="tog">들어보기</button></p>
+<p class="note">매일 한 장면, 한 마디씩 열려요. 일상 영어와 회사 영어가 번갈아 나오고, 쉬운 표현부터 시작해요. 어제·3일 전·일주일 전 표현은 자동으로 다시 나와서 입에 붙을 때까지 반복돼요. 업무 표현 일부는 「직장인을 위한 핵심표현 50」 PDF에서 가져왔어요.</p>
 </div>
 <script>
 {
@@ -360,14 +361,23 @@ function streak(){const ds=[...new Set(S.days)].sort();if(!ds.length||dd(ds[ds.l
 
 // speech
 document.getElementById('static').remove();let tts=null,voice=null;
-function pick(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().filter(x=>/^en[-_]/i.test(x.lang));voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Natural|Aria|Jenny/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null}
+const BADV=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Zarvox|Trinoids|Whisper|Good News|Jester|Organ|Superstar|Deranged|Hysterical|Pipe|Princess|Junior|Ralph|Fred|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
+const GOODV=['Samantha','Ava','Allison','Susan','Nicky','Zoe','Joelle','Tom','Evan','Nathan','Alex','Karen','Daniel','Moira','Tessa','Serena','Kate','Google US English','Google UK English Female','Microsoft Aria','Microsoft Jenny','Microsoft Guy','Microsoft Zira'];
+let vlist=[];
+function pick(){if(!('speechSynthesis' in window))return;vlist=speechSynthesis.getVoices().filter(x=>/^en[-_]/i.test(x.lang)&&!BADV.test(x.name));let saved='';try{saved=localStorage.getItem('voice1')||''}catch(e){}
+  voice=vlist.find(x=>x.name===saved)||null;
+  if(!voice)for(const g of GOODV){voice=vlist.find(x=>x.name.indexOf(g)===0&&/en[-_](US|GB)/i.test(x.lang));if(voice)break}
+  if(!voice)voice=vlist.find(x=>/en[-_]US/i.test(x.lang)&&x.localService)||null;
+  const sel=document.getElementById('vsel');if(sel){sel.innerHTML='<option value="">자동 선택</option>'+vlist.map(x=>`<option${voice&&x.name===voice.name&&saved?' selected':''}>${esc(x.name)}</option>`).join('');}}
 if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+setTimeout(pick,800);setTimeout(pick,2500);
+document.getElementById('vsel').onchange=e=>{try{localStorage.setItem('voice1',e.target.value)}catch(_){}pick();speak('Hi! Can I get a latte, please?')};document.getElementById('vtest').onclick=()=>speak('Hi! Can I get a latte, please?');
 function speak(t,rate){rate=rate||.92;return new Promise(res=>{
-  if('speechSynthesis' in window&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=rate;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}
+  if('speechSynthesis' in window&&(voice||!tts)){speechSynthesis.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=rate;u.pitch=1;u.volume=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)},120);return}
   if(tts){tts.speak(t,{language:'en',rate:Math.max(.7,rate)}).then(res,res);return}res()})}
 let playing=0;
 async function playAll(){const my=++playing;const bs=[...document.querySelectorAll('.bub')];for(const b of bs){if(my!==playing)break;b.classList.add('playing');await speak(b.dataset.say);b.classList.remove('playing');await new Promise(r=>setTimeout(r,250))}}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-slow]');if(s){playing++;speak(s.dataset.slow,.6);return}const b=e.target.closest('[data-say]');if(b){playing++;speak(b.dataset.say)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-slow]');if(s){playing++;speak(s.dataset.slow,.5);return}const b=e.target.closest('[data-say]');if(b){playing++;speak(b.dataset.say)}});
 
 // review picks: yesterday, 3 days ago, a week ago (+ fill)
 function reviews(i){const out=[];for(const [g,l] of [[1,'어제 표현'],[3,'3일 전 표현'],[7,'일주일 전 표현'],[14,'2주 전 표현']]){if(i-g>=0)out.push([i-g,l])}return out.slice(0,3)}
@@ -393,7 +403,7 @@ function render(){
   <button class="btn${done?' done':''}" id="ok">${done?'오늘 연습 완료 ✓ (다시 해도 좋아요)':'소리 내서 3번 말해봤어요'}</button>
   ${i>0?`<h2>지난 표현 모아보기</h2><div class="hist">${D.slice(0,U).map((y,j)=>({y,j})).reverse().filter(o=>o.j!==i).map(({y,j})=>`<button data-go="${j}"><span class="n">${j+1}</span><span class="t"><div class="e en">${esc(y.k)}</div><div class="k">${esc(y.kk)} · ${esc(y.sc)}</div></span><span class="dot${S.seen[j]?' on':''}"></span></button>`).join('')}</div>`:''}`;
   document.getElementById('pa').onclick=playAll;
-  if(x.p){document.getElementById('sp1').onclick=()=>speak(x.k,.95);document.getElementById('sp2').onclick=()=>speak(x.k,.6)}
+  if(x.p){document.getElementById('sp1').onclick=()=>speak(x.k,1);document.getElementById('sp2').onclick=()=>speak(x.k,.5)}
   document.getElementById('kt').onclick=()=>{S.koff=!S.koff;save();render()};
   document.getElementById('ok').onclick=()=>{S.seen[i]=1;S.rep[i]=(S.rep[i]||0)+1;markDay();save();render()};
   document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const j=+b.dataset.rev;if(b.querySelector('.a'))return;b.querySelector('.hint').outerHTML=`<div class="a">${esc(D[j].k)}</div>`;speak(D[j].k);S.rep[j]=(S.rep[j]||0)+1;save()});
