@@ -362,7 +362,7 @@ function streak(){const ds=[...new Set(S.days)].sort();if(!ds.length||dd(ds[ds.l
 // speech
 document.getElementById('static').remove();let tts=null,voice=null;
 const BADV=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Zarvox|Trinoids|Whisper|Good News|Jester|Organ|Superstar|Deranged|Hysterical|Pipe|Princess|Junior|Ralph|Fred|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
-const GOODV=['Samantha','Ava','Allison','Susan','Nicky','Zoe','Joelle','Tom','Evan','Nathan','Alex','Karen','Daniel','Moira','Tessa','Serena','Kate','Google US English','Google UK English Female','Microsoft Aria','Microsoft Jenny','Microsoft Guy','Microsoft Zira'];
+const GOODV=['Aaron','Evan','Nathan','Tom','Alex','Daniel','Arthur','Oliver','Microsoft Andrew','Microsoft Brian','Microsoft Guy','Microsoft Christopher','Microsoft Eric','Microsoft David','Google UK English Male','Samantha','Ava','Allison','Google US English','Microsoft Aria','Microsoft Jenny'];
 let vlist=[];
 function pick(){if(!('speechSynthesis' in window))return;vlist=speechSynthesis.getVoices().filter(x=>/^en[-_]/i.test(x.lang)&&!BADV.test(x.name));let saved='';try{saved=localStorage.getItem('voice1')||''}catch(e){}
   voice=vlist.find(x=>x.name===saved)||null;
